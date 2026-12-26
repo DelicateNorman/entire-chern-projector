@@ -1,0 +1,12 @@
+normalizer [1.39040679196 +/- 2.13e-12]
+all 17 occupation certificates within 1e-10
+x = 0/1024, P22(x,1/2) [1.0000000000 +/- 1e-15]
+x = 1/1024, P22(x,1/2) [0.96820665395 +/- 2.21e-12]
+x = 4/1024, P22(x,1/2) [0.59901887205 +/- 3.81e-12]
+x = 8/1024, P22(x,1/2) [0.13498340531 +/- 2.51e-12]
+x = 12/1024, P22(x,1/2) [0.012290674772 +/- 3.39e-13]
+x = 16/1024, P22(x,1/2) [0.000432166333 +/- 6.13e-13]
+unitarity, determinant, both tail distances and central occupation passed
+quadrature 48 normalizer 1.39040679196 17 comparisons passed
+quadrature 96 normalizer 1.39040679196 17 comparisons passed
+24 invalid occupation files and 8 altered switches rejected

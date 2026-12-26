@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Entire Chern projectors with two orbitals},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}CONDENSED MATTER \quad / \quad CHERN LOCALIZATION}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+{\huge\bfseries\color{ink}Entire Chern projectors with two orbitals\par}
+{\large\color{green}Is Gaussian decay possible for a filled band?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad Precise question}
+Take the square lattice with two orbitals per cell in a fixed periodic basis. Write the two momenta in turns, so $\T^2=\R^2/\Z^2$. Consider a smooth periodic $2\times2$ matrix
+\[
+ P(x,y)=\sum_{m\in\Z^2}P_m\,\ee^{2\pi\ii(m_1 x+m_2 y)},\qquad
+ P=P^\dagger=P^2,\qquad \Tr P=1
+\]
+at real momenta. Require
+\[
+ c(P)=\frac1{2\pi\ii}\int_{\T^2}\Tr P[P_x,P_y]\dd x\dd y=1.
+\]
+The Hamiltonian $I-2P$ then has the exactly flat energies $-1,+1$. Filling the lower band gives the equal-time one-particle density matrix with Fourier coefficients $P_m$ up to the convention for displacement. Hopping can have infinite range.
+
+\textbf{Question.} Is there such a $P$ and some constants $a,C>0$ with
+\[
+ \|P_m\|_{\rm op}\le C\exp(-a|m|^2)\qquad(m\in\Z^2)?
+\]
+Here $|m|$ is Euclidean length. A Gaussian upper bound on one particular eigenvector or on a Hamiltonian with only one flat band would not by itself verify the condition on $P$.
+
+\subt{Partial results proposed here}
+\begin{enumerate}
+\item With $p=(1+\sqrt5)/2$ we construct a projector satisfying
+$\|P_m\|_{\rm op}\le C\exp(-a|m|^p)$ for some $a,C>0$. Its complex extension is entire and the real projector is Hermitian.
+\item Any Gaussian bound as in the question requires $a<\pi/2$. More generally a positive definite symmetric matrix $A$ in a bound $C\exp(-m^T A m)$ must have $\sqrt{\det A}<\pi/2$. In particular any power strictly larger than two is impossible.
+\end{enumerate}
+These results leave open existence at every sufficiently weak positive Gaussian rate. They concern a single projector with fixed orbital count.
+\page{2 \quad An entire switch}
+Throughout Sections 2--5 one may choose any $1<p<2$. Constants $C,c>0$ can change from line to line. Use $\sinc t=\sin(t)/t$ with the removable value at zero and set
+\[
+ h(z)=\prod_{j=1}^\infty\sinc\!\left(z/j^{1/p}\right).
+\]
+This is entire, even and real on the real axis by normal convergence, since $\sum j^{-2/p}<\infty$. It satisfies
+\[
+ |h(z)|\le C\exp(C|z|^p),\qquad
+ |h(t)|\le C\exp(-c|t|^p)\quad(t\in\R).
+\]
+For $r=|z|\ge1$, bound the logarithms of the moduli through $j\le r^p$ by $r j^{-1/p}$ using the integral representation of sinc. The remaining logarithms are bounded above by $Cr^2j^{-2/p}$ from the even Taylor series. Both sums are $O(r^p)$. For real $t$ the first $\lfloor(|t|/2)^p\rfloor$ factors have modulus at most $1/2$, and the others at most one.
+
+\subt{Switching across one reciprocal period}
+Define
+\[
+ I_h=\int_\R h(t)^2\dd t,\qquad
+ f(z)=\frac12+\frac1{I_h}\int_0^{128z} h(\zeta)^2\dd\zeta .
+\]
+The fixed dilation makes a real slice easy to check in Section 8. Then $0<f(t)<1$ for every finite real $t$, $f(-z)=1-f(z)$ and
+\[
+ |f(z)|\le C\exp(C|z|^p),\qquad
+ 1-f(t)=f(-t)\le C\exp(-ct^p)\quad(t\ge0).
+\]
+The strict inequalities follow because $h$ is nonzero as an entire function. For an entire scalar $g$ write $g^\#(z)=\overline{g(\bar z)}$. We will need
+\[
+ F=f(1-f)=g g^\#,\qquad g(0)=1/2.
+\]
+A holomorphic square root of $F$ is unnecessary. We split the conjugate pairs of zeros to give two holomorphic factors. This step lets the switch enter a unitary matrix on the real torus without introducing square-root singularities away from it.
+\page{3 \quad Splitting the zeros with a growth bound}
+Write $\Lambda$ for the multiset of zeros of $F$ in the open upper half-plane. There are no real zeros. Jensen's formula at radius $2r$ gives $\#\{\lambda\in\Lambda:|\lambda|\le r\}\le C r^p$ for $r\ge1$, since $F(0)=1/4$. Form the canonical product
+\[
+ W(z)=\prod_{\lambda\in\Lambda}(1-z/\lambda)\ee^{z/\lambda}.
+\]
+Its convergence on compact sets follows from $\sum|\lambda|^{-2}<\infty$. It has the bound $|W(z)|\le C\exp(C|z|^p)$. Indeed, for $|z|=r\ge1$ the upper logarithmic bounds $2r/|\lambda|$ through $|\lambda|\le 2r$, and $Cr^2/|\lambda|^2$ beyond, sum to $O(r^p)$ by the counting bound and dyadic summation.
+
+The entire product $J=WW^\#$ is even since all zeros of $F$ occur in opposite pairs with matching multiplicity. The quotient $F/J$ is zero-free, hence $\exp L$ for an entire $L$. On $|z|=r$ the mean positive part of $\Re L$ is $O(1+r^p)$ by using the bounds on $\log^+|F|$ and $\log^+|J|$, and the fact that the mean of $\log|J|$ is nonnegative by Jensen since $J(0)=1$. The mean of $|\Re L|$ satisfies the same bound by the mean value property. Fourier coefficients on the circle therefore kill every Taylor coefficient of $L$ of degree at least two, by letting $r\to\infty$. Since $F/J$ is even it is constant. Thus $g=W/2$ has all the required properties, with $|g(t)|^2=F(t)$ for $t$ real.
+
+\subt{Uniform horizontal decay}
+Write $z=x+\ii u$. On $x\ge0$ each of $1-f,g,g^\#$ satisfies
+\[
+ |b(x+\ii u)|\le C\exp(C|u|^p-c x^p). \tag{1}
+\]
+On $x\le0$ the same bound with $|x|$ holds for $f,g,g^\#$. To see the first case, each function has growth at most $C\exp(C|z|^p)$ and decays as $C\exp(-cx^p)$ along the positive axis. In the sector $0\le\arg z\le\theta$ with $p\theta<\pi/2$, compare $\log|b|$ to
+\[
+ K-a\Re z^p+B\Im z^p,\qquad 0<a<c,
+\]
+taking $B,K$ large enough on both rays. The comparison follows by the maximum principle after adding $\epsilon\Re(\ee^{-\ii q\theta/2}z^q)$ for $p<q<\pi/\theta$, then sending the outer radius to infinity and $\epsilon$ to zero. In a smaller sector the bound is $K-c'|z|^p$. Use reflection for the lower sector and the original growth bound elsewhere. The negative axis is handled by $z\mapsto-z$.
+\page{4 \quad Building a twisted frame}
+Let $z=x+\ii u$, $\zeta=y+\ii v$, $w=\ee^{2\pi\ii\zeta}$ and $D=\diag(w,w^{-1})$. Use
+\[
+ B(z,\zeta)=
+ \begin{pmatrix}
+ 1+f(z)(w-1)&g(z)(w-1)\\
+ -g^\#(z)(w^{-1}-1)&1+f(z)(w^{-1}-1)
+ \end{pmatrix}.
+\]
+Expanding and using $gg^\#=f(1-f)$ shows $\det B=1$. At real arguments $B\in SU(2)$. As $x$ goes from $-\infty$ to $+\infty$ the matrix runs from $I$ to $D$ by (1). We use the ordered product
+\[
+ G(z,\zeta)=\lim_{N\to\infty}
+ B(z-N,\zeta)\cdots B(z,\zeta)\cdots B(z+N,\zeta)\,D^{-N}.
+\]
+For the positive shifts put $B_j=B(z+j,\zeta)$. The part to the right of $B_0$ is the product in increasing order of
+\[
+ C_j=D^{j-1}B_jD^{-j}\qquad(1\le j\le N).
+\]
+For $x\in[0,1]$, (1) gives, for $j\ge2$,
+\[
+ \|C_j-I\|+\|B_{-j}-I\|
+ \le C\exp(C|u|^p+Cj|v|-cj^p). \tag{2}
+\]
+Here the conjugation cost comes from at most $2j$ powers of $w$ or $w^{-1}$ up to a constant overhead. For $x$ in any fixed compact range the same estimates hold past a larger starting index. Thus the two tails converge normally on compact subsets of $\C^2$. The limit is entire with determinant one and is unitary on the real slice.
+
+\subt{The winding}
+The product is periodic in $\zeta$ with period one, and shifting $z$ by one drops a left factor tending to $I$ and adds a right factor $C_{N+1}$ tending to $I$ followed by $D$. More precisely $G_N(z+1,\zeta)=B_{-N}^{-1}G_N(z,\zeta) C_{N+1}D$ for the finite products. Hence
+\[
+ G(z+1,\zeta)=G(z,\zeta)D,\qquad
+ P=G\diag(1,0)G^{-1}
+\]
+is an entire periodic idempotent, Hermitian on $\R^2$. The first column $s$ of $G$ is a unit section there. On the square $\Tr P[P_x,P_y]\dd x\wedge\dd y=\dd(s^\dagger\dd s)$. Horizontal boundary integrals cancel by periodicity, and the right edge differs from the left by $w^{-1}\dd w$ since $s(1,y)=w s(0,y)$. This proves $c(P)=1$.
+\page{5 \quad Locality from the product}
+The conjugation cost in (2) must be treated carefully for large $|v|$. Let
+\[
+ L=\left\lceil K(1+|u|+|v|^{1/(p-1)})\right\rceil
+\]
+with a large absolute constant for the chosen $p$. For $j>L$, the two errors in (2) are bounded by $C\exp(-cj^p/2)$. Thus the tail products have bounded norm independently of $u,v$. In the central part use the original expression
+\[
+ B_{-L}\cdots B_L D^{-L}.
+\]
+This incurs only one normalization cost of $\exp(2\pi L|v|)$. For $|j|\le L$, with real parts of both variables in the unit square, (1) gives
+\[
+ \log\|B_j\|\le C(1+|v|)+(C|u|^p-c|j|^p)_+ .
+\]
+Indeed subtract either the limiting matrix $I$ or $D$ according to the sign of $x+j$, absorbing the bounded shift $x$ into the constants. At most $C(1+|u|)$ terms contribute to the positive-part sum. It follows that
+\[
+ \log\|G\|\le C(1+L(1+|v|)+|u|^{p+1})
+ \le C'(1+|u|^{p+1}+|v|^{p/(p-1)}).
+\]
+In the last step use Young's inequality for $|u||v|$. The same bound holds for $\log\|P\|$ because $\|G^{-1}\|=\|G\|$ for a two by two matrix of determinant one.
+
+\subt{Shifting both Fourier contours}
+By periodicity and entire continuation, each Fourier integral may be shifted by $(\ii u,\ii v)$. Thus for arbitrary real $u,v$,
+\[
+ \|P_m\|\le\exp\!\left[C(1+|u|^{p+1}+|v|^{p/(p-1)})
+                        +2\pi(m_1u+m_2v)\right].
+\]
+Choosing opposite signs to the frequencies and optimizing the two magnitudes separately gives
+\[
+ \|P_m\|\le C\exp\left(-c|m_1|^{1+1/p}-c|m_2|^p\right).
+\]
+The exponents agree at $p=(1+\sqrt5)/2$. This proves the first result, and explains both the choice of order for the scalar switch and the remaining gap to Gaussian decay. No optimality among other constructions is claimed.
+\page{6 \quad A curvature cost for imaginary momenta}
+We now consider any projector satisfying a Gaussian bound. It extends to an entire periodic matrix with $P^2=P$ and $\Tr P=1$ by analytic continuation. The curvature argument below is related to the complex projection estimates in the earlier finite-range problem \cite{PC}. We give a direct rank-one proof and examine equality.
+
+Allow a positively oriented real period lattice $\Gamma$ of area one, in Euclidean coordinates $X=(X_1,X_2)$ and imaginary shifts $Y=(Y_1,Y_2)$. Write $Z=X+\ii Y$. Define
+\[
+ U(Y)=\int_{\R^2/\Gamma}\log\|P(X+\ii Y)\|\dd^2 X .
+\]
+The integrand is smooth since $P$ has rank one, with operator norm equal to Frobenius norm. Locally factor $P=s t^T$ with nonzero holomorphic columns $s,t$ and $t^Ts=1$, using any nonzero entry. Then $\log\|P\|=\log\|s\|+\log\|t\|$. For such a column set $a=s/\|s\|$ and $a_j=(I-aa^\dagger)\partial_{X_j}a$. Holomorphicity gives
+\[
+ (\partial_{X_j}^2+\partial_{Y_j}^2)\log\|s\|=
+ 2\frac{\|s\|^2\|\partial_{X_j}s\|^2-|s^\dagger\partial_{X_j}s|^2}{\|s\|^4}
+ =2\|a_j\|^2 .
+\]
+The resulting expressions depend only on the line, as does the real curvature density $\Omega_s=2\Im(a_1^\dagger a_2)$. Therefore
+\[
+ (\Delta_X+\Delta_Y)\log\|s\|
+ =2(\|a_1\|^2+\|a_2\|^2)\ge2|\Omega_s|.
+\]
+
+\subt{Both columns contribute}
+At fixed $Y$ the line spanned by $s$ is the range of $P$. Its Chern number remains one under continuous deformation from zero shift. The line of $t$ has opposite Chern number by the nondegenerate pairing $t^Ts=1$. Thus $\int\Omega_s=2\pi$, $\int\Omega_t=-2\pi$ with the curvature convention of Section 4. Applying the same estimate to $t$, adding and integrating, the $\Delta_X$ term of the globally defined log norm integrates to zero by periodicity. Consequently
+\[
+ \Delta_Y U\ge8\pi,\qquad U(0)=0 . \tag{3}
+\]
+The value at zero uses orthogonality on the real slice.
+\page{7 \quad The Gaussian threshold is strict}
+Suppose the original Fourier coefficients satisfy
+\[
+ \|P_m\|\le C\exp(-m^T A m),\qquad A=A^T>0 .
+\]
+Completing the square in the Fourier sum gives
+\[
+ \log\|P(X+\ii Y)\|\le C_0+\pi^2 Y^T A^{-1}Y ,
+\]
+since the sum of a fixed Gaussian over a translated lattice is uniformly bounded. With $B=A^{1/2}/(\det A)^{1/4}$, the matrix $\widetilde P(Z)=P(BZ)$ has period lattice $\Gamma=B^{-1}\Z^2$ of area one and the same Chern number. The average in Section 6 for $\widetilde P$ satisfies
+\[
+ U(Y)\le C_0+\pi^2 |Y|^2/\sqrt{\det A}.
+\]
+If $\sqrt{\det A}\ge\pi/2$, then $V(Y)=U(Y)-2\pi|Y|^2$ is bounded above and subharmonic on the plane by (3). Hence $V$ is constant. Indeed any positive mass of $\Delta V$ would force its circular means to grow at least logarithmically by Green's formula, and a harmonic function bounded above on the plane is constant.
+
+\subt{Why equality is impossible with two orbitals}
+Thus equality holds in (3), in particular at zero shift. The $s$ line alone then satisfies $\int(\|a_1\|^2+\|a_2\|^2-\Omega_s)=0$. The integrand equals $\|a_2-\ii a_1\|^2$ and must vanish everywhere. In a chart $s_1\ne0$ this gives
+\[
+ \partial_{X_2}(s_2/s_1)=\ii\partial_{X_1}(s_2/s_1).
+\]
+Using the reciprocal chart as well, the line is a holomorphic map from the complex torus with coordinate $X_1+\ii X_2$ to the Riemann sphere. Its degree is one, since in the affine coordinate $w$ the curvature form with our sign convention is $2\dd(\Re w)\wedge\dd(\Im w)/(1+|w|^2)^2$, of total integral $2\pi$.
+
+A holomorphic map of degree one between compact connected Riemann surfaces is a biholomorphism, because every fiber has total multiplicity one. This is impossible for a torus and a sphere. Therefore $\sqrt{\det A}<\pi/2$. In particular a bound by $C\exp(-c|m|^q)$ with $q>2$ cannot hold, as it would imply Gaussian bounds of arbitrary positive rate after changing the prefactor.
+\page{8 \quad A checkable orbital occupation}
+Take $p=(1+\sqrt5)/2$ in the construction. We give a real-momentum test that does not require locating the infinitely many complex zeros in Section 3. For $t\ge8$,
+\[
+ h(t)^2\le\exp(-t^p)\le\exp(-7t/2).
+\]
+Indeed the factors indexed by $j\ge M=\lceil(t/2)^p\rceil$ have argument at most two. By Euler's sine product $\sinc^2 u\le\exp(-u^2/3)$ for $|u|\le2$. Since $M\le t^p$ and $1<2/p<4/3$, we have
+\[
+ \frac{t^2}{3}\sum_{j\ge M} j^{-2/p}\ge
+ \frac{t^2 M^{1-2/p}}{3(2/p-1)}\ge t^p.
+\]
+
+\subt{Computing the switch}
+Near zero the same sine product gives the Taylor series
+\[
+ \log h(t)^2=-2\sum_{k\ge1}
+     \frac{\zeta(2k)\zeta(2k/p)}{k\pi^{2k}}t^{2k},
+\]
+where $\zeta$ denotes the Riemann zeta function. Exponentiate formally through $t^{840}$ to obtain a Taylor polynomial of the entire $h^2$. We use this polynomial up to $t=8$, well beyond the first zero.
+
+For complex $z$, $|\sinc z|\le\exp(|z|^2/6)$ by the absolute Taylor series. Thus on $|z|=12$, $|h(z)^2|\le\exp(48\zeta(2/p))<\exp(288)$. By Cauchy's estimate the integral from zero to any $t\in[0,8]$ has truncation error at most
+\[
+ 8\exp(288)(2/3)^{842}/(1-4/9)<10^{-20}.
+\]
+Beyond eight the integral is at most $(2/7)\exp(-28)$. The verifier obtains $1.3904067919<I_h<1.3904067921$ using these two allowances.
+
+\subt{The omitted factors}
+On real arguments all factors are unitary. We have $\|B-I\|\le2\sqrt f$ and $\|B-D\|\le2\sqrt{1-f}$ by direct multiplication. For $|x|\le1/2$ both tail errors at distance $j\ge1$ therefore cost at most $2\exp(-224(j-1/2))$ apiece by the integral bound and $I_h>1$. Conjugation by $D$ preserves the norm. Telescoping and comparing the resulting projections gives
+\[
+ \left|P_{22}(x,y)-4f(x)(1-f(x))\sin^2(\pi y)\right|
+ \le \frac{8\ee^{-112}}{1-\ee^{-224}}<10^{-47}.
+\]
+The scalar calculation consequently yields a certified observable of the exact entire projector.
+\page{9 \quad Benchmarks and related questions}
+\begin{center}\includegraphics[width=.98\linewidth]{orbital.png}\end{center}
+We show the occupation of the second orbital in a narrow strip of the Brillouin zone. The contours correspond to $1/4,1/2,3/4$. For the positive half of the section at $y=1/2$, the circles show certified occupations for $x=k/1024$ with $0\le k\le16$. Each certificate has absolute tolerance $10^{-10}$. For example, at $x=1/128$ the result is about $.1349834053$.
+
+The code \texttt{verify.py} uses the Taylor method in Section 8 with interval arithmetic. The independent quadrature in \texttt{direct.py} takes 48 sinc factors directly and approximates the remaining logarithmic series using Hurwitz zeta values. The symbolic checks in \texttt{algebra.py} verify the switch identities. These checks test concrete pieces of the construction. The winding, growth of the infinite product and the Gaussian obstruction require mathematical review.
+
+\subt{Scope}
+Bezrukavnikov and Kapustin \cite{BK} rule out faster-than-exponential localization of the occupied projector for finite-range gapped Chern Hamiltonians and discuss the possibility of infinite-range models. Sections 2--5 give an infinite-range construction with a prescribed power in the exponential. Our question asks about the Gaussian endpoint for two orbitals.
+
+The flat lowest Landau band constructions in \cite{KM,DM} allow dispersion outside the selected band. Gaussian hopping amplitudes in such a parent Hamiltonian give no immediate Gaussian bound on its orthogonal spectral projection. The earlier finite-range problem \cite{PC} varies band rank and orbital count and optimizes spectral errors. Here the rank and number of orbitals are fixed, the projection is exact, and its real-space decay is the target.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\bibitem{BK} R. Bezrukavnikov and A. Kapustin, \href{https://arxiv.org/abs/1808.07602v2}{Localization properties of Chern insulators}, especially p.~4.
+\bibitem{KM} E. Kapit and E. Mueller, \href{https://arxiv.org/abs/1005.3282v2}{Exact Parent Hamiltonian for the Quantum Hall States in a Lattice}.
+\bibitem{DM} J. Dong and E. J. Mueller, \href{https://arxiv.org/abs/1910.08429v2}{Exact Topological Flat Bands from Continuum Landau Levels}.
+\bibitem{PC} Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2935}{PC-90317}, especially the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3366}{gradient area estimate} and its use of both singular lines.
+\end{thebibliography}
+\endgroup
+\end{document}
